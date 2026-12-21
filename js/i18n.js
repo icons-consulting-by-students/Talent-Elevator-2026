@@ -12,6 +12,18 @@
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, PRE: 1 };
 
   var EN = {
+    "Panel „Von Hype zu Impact“ vor vollem Saal im SO/ Vienna": "Panel “From hype to impact” in front of a full room at SO/ Vienna",
+    "Publikum beim Panel": "Audience at the panel",
+    "Austausch mit Unternehmensvertretern im Foyer": "Conversations with company representatives in the foyer",
+    "Lunch im LOFT mit Blick über Wien": "Lunch at LOFT overlooking Vienna",
+    "Working Session mit BCG": "Working session with BCG",
+    "Markus Lang, Hans Sailer und Marianne Röchling im Panel": "Markus Lang, Hans Sailer and Marianne Röchling on the panel",
+    "Ergebnispräsentation in der Working Session von waterdrop": "Results presentation in the waterdrop working session",
+    "Teilnehmerinnen in der Pause": "Participants during the break",
+    "Event Highlights 2026": "Event highlights 2026",
+    "Business Development at": "Business Development at",
+    "Community Manager at": "Community Manager at",
+    "Co-Founder & CEO at": "Co-Founder & CEO at",
     "2025 und 2026 fand der Talent Elevator im SO/ Vienna statt, inklusive Mittagessen im LOFT mit Blick über die Stadt. Die Location für 2027 geben wir rechtzeitig bekannt.": "In 2025 and 2026 the Talent Elevator took place at SO/ Vienna, including lunch at the LOFT with a view over the city. We will announce the 2027 location in good time.",
     "21. Mai 2027": "21 May 2027",
     "22. Mai 2026": "22 May 2026",

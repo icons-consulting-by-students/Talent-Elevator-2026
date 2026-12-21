@@ -7266,87 +7266,27 @@ section#bewerbung-pre p.bewerbung-countdown-number {
   transition-delay: 430ms;
 }
 
-.te2026-panel {
-  padding-top: clamp(3rem, 6vw, 5rem);
-}
-
-.te2026-panel-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: stretch;
-}
-
-.te2026-panel-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  border-radius: 24px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--white);
-}
-
-.te2026-panel-copy h2 {
-  margin: 0;
-}
-
-.te2026-panel-topic {
-  margin: 0;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.te2026-panel-speakers {
-  list-style: none;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.7rem;
-}
-
-.te2026-panel-speaker {
-  display: grid;
-  gap: 0.15rem;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--royal-300);
-}
-
-.te2026-panel-speaker span,
 .te2026-panel-moderation {
-  color: rgba(223, 235, 246, 0.78);
+  margin: 0.9rem 0 0;
+  color: rgba(228, 238, 248, 0.72);
   font-size: 0.92rem;
 }
 
-.te2026-panel-moderation {
-  margin: 0;
+.te2026-badge-wordmark {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(0.62rem, 0.72vw, 0.8rem);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0.92;
 }
 
-.te2026-panel-location {
-  margin-top: auto;
-  width: min(180px, 50%);
-  height: auto;
-}
-
-.te2026-panel-photo,
-.te2026-gallery-item {
-  margin: 0;
-  overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 34px rgba(3, 12, 24, 0.28);
-}
-
-.te2026-panel-photo img,
-.te2026-gallery-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+@media (max-width: 760px) {
+  .te2026-badge-wordmark {
+    font-size: 0.56rem;
+    letter-spacing: 0;
+  }
 }
 
 .te2026-gallery {
@@ -7357,14 +7297,38 @@ section#bewerbung-pre p.bewerbung-countdown-number {
 .te2026-gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: clamp(150px, 16vw, 230px);
+  grid-auto-rows: clamp(170px, 17vw, 270px);
+  grid-auto-flow: dense;
   gap: clamp(0.6rem, 1.2vw, 1rem);
 }
 
-.te2026-gallery-item:nth-child(1),
-.te2026-gallery-item:nth-child(6) {
+.te2026-gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 34px rgba(3, 12, 24, 0.28);
+}
+
+.te2026-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.te2026-gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.te2026-gallery-item.is-large {
   grid-column: span 2;
   grid-row: span 2;
+}
+
+.te2026-gallery-item.is-wide {
+  grid-column: span 2;
 }
 
 .te2026-gallery-credit {
@@ -7383,18 +7347,9 @@ section#bewerbung-pre p.bewerbung-countdown-number {
     grid-column: auto;
   }
 
-  .te2026-panel-layout {
-    grid-template-columns: 1fr;
-  }
-
   .te2026-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: clamp(140px, 30vw, 240px);
-  }
-
-  .te2026-gallery-item:nth-child(6) {
-    grid-column: auto;
-    grid-row: auto;
+    grid-auto-rows: clamp(140px, 32vw, 260px);
   }
 }
 
