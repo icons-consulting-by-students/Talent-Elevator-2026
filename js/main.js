@@ -1,3 +1,14 @@
+/* SPRACHUMSCHALTER DE/EN (js/i18n.js), auf allen Seiten inkl. Archiv */
+(() => {
+  if (document.querySelector('script[data-te-i18n]')) return;
+  const current = document.currentScript;
+  const base = current && current.src ? current.src.replace(/main\.js(\?.*)?$/, '') : 'js/';
+  const script = document.createElement('script');
+  script.src = `${base}i18n.js`;
+  script.dataset.teI18n = '';
+  document.head.appendChild(script);
+})();
+
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
 const navPanel = nav ? nav.querySelector('.nav-panel') : null;
@@ -38,12 +49,14 @@ const onStudentsPage =
   pathname.endsWith('/talent-elevator-2024') ||
   pathname.endsWith('/talent-elevator-2024.html') ||
   pathname.endsWith('/talent-elevator-2025') ||
-  pathname.endsWith('/talent-elevator-2025.html');
+  pathname.endsWith('/talent-elevator-2025.html') ||
+  pathname.endsWith('/talent-elevator-2026') ||
+  pathname.endsWith('/talent-elevator-2026.html');
 
 /* HEADER MENU ITEMS */
 const audienceMenus = {
   students: [
-    { label: 'Vergangene Events', href: onIndexPage ? '#vergangene-events' : 'talent-elevator-2025.html' },
+    { label: 'Vergangene Events', href: onIndexPage ? '#vergangene-events' : 'index.html#vergangene-events' },
     { label: 'Anmeldung', href: 'anmeldung.html' },
     { label: 'Über uns', href: 'ueber-uns.html' },
   ],
@@ -2282,7 +2295,7 @@ if ('IntersectionObserver' in window && animatedDonuts.length > 0) {
   const partnerData = {
     bcg: {
       title: 'BCG',
-      text: 'Die Boston Consulting Group ist die weltweit führende strategische Unternehmensberatung. Wir entwickeln in enger Zusammenarbeit mit unseren Kund:innen neue Lösungen und setzen diese dann gemeinsam in die Tat um. Nur so entstehen Strategien, die sich als nachhaltige Wettbewerbsvorteile bezahlt machen. Nur so entsteht Vertrauen. Und deshalb sind wir für unsere Kund:innen mehr als Berater:innen. Wir sind Partner:innen.BCG sucht herausragende Absolvent:innen aller Fachrichtungen sowie Professionals, die bereit sind, durch herausfordernde Aufgaben ständig Neues zu lernen. Unsere Berater:innen im Geschäftsregion “Central Europe” sind zu 50% Absolventen von MINT-Fächern, Naturwissenschaften, und anderen Disziplinen. Zusätzlich zu den Festeinstellungen geben wir Visiting Associates die Möglichkeit, unsere Fallarbeit über 8 bis 12 Wochen im Rahmen eines Praktikums zu begleiten – und zwar vor Ort bei unseren Kund:innen. Uns interessieren Menschen, die Eigeninitiative, Neugier und eine schnelle Auffassungsgabe mitbringen.',
+      text: 'Die Boston Consulting Group ist die weltweit führende strategische Unternehmensberatung. Wir entwickeln in enger Zusammenarbeit mit unseren Kund:innen neue Lösungen und setzen diese dann gemeinsam in die Tat um. Nur so entstehen Strategien, die sich als nachhaltige Wettbewerbsvorteile bezahlt machen. Nur so entsteht Vertrauen. Und deshalb sind wir für unsere Kund:innen mehr als Berater:innen. Wir sind Partner:innen. BCG sucht herausragende Absolvent:innen aller Fachrichtungen sowie Professionals, die bereit sind, durch herausfordernde Aufgaben ständig Neues zu lernen. Unsere Berater:innen im Geschäftsregion “Central Europe” sind zu 50% Absolventen von MINT-Fächern, Naturwissenschaften, und anderen Disziplinen. Zusätzlich zu den Festeinstellungen geben wir Visiting Associates die Möglichkeit, unsere Fallarbeit über 8 bis 12 Wochen im Rahmen eines Praktikums zu begleiten – und zwar vor Ort bei unseren Kund:innen. Uns interessieren Menschen, die Eigeninitiative, Neugier und eine schnelle Auffassungsgabe mitbringen.',
       href: 'https://www.bcg.com/',
       logo: 'assets/logos/BCG_logo.png',
     },
@@ -2300,7 +2313,7 @@ if ('IntersectionObserver' in window && animatedDonuts.length > 0) {
     },
     billa: {
       title: 'BILLA',
-      text: 'Seit bereits 70 Jahren gehört BILLA einfach zum österreichischen Lebensmittelhandel dazu. Mit rund 1.300 Märkten in ganzBillarreich ist BILLA ein wichtiger Nahversorger und verspricht mit einer Auswahl von über 30.000 verschiedenen Produkten ein genussvolles Einkaufserlebnis. Wichtige aktuelle strategische Schwerpunkte wie Plant-Based, Regionalität, Nachhaltigkeit und Digitalisierung werden aktiv vorangetrieben. Um dies erfolgreich umzusetzen, sind mehr als 30.000 Mitarbeiter:innen und ca. 1.800 Lehrlinge in den Märkten, im Vertriebsaußendienst sowie in der Zentrale beschäftigt. Die Billa Mitarbeiter:innen machen das Unternehmen zu einem der erfolgreichsten im Land. So wird ein Umfeld geschaffen, das allen Mitarbeiter:innen optimale Arbeitsbedingungen, Chancengerechtigkeit und Gestaltungsfreiraum bietet. Besonders am Herzen liegt Billa die Vereinbarkeit von Beruf und Familie sowie Vielfalt – nicht nur auf Karrierewegen, sondern vor allem in den Teams.',
+      text: 'Seit bereits 70 Jahren gehört BILLA einfach zum österreichischen Lebensmittelhandel dazu. Mit rund 1.300 Märkten in ganz Österreich ist BILLA ein wichtiger Nahversorger und verspricht mit einer Auswahl von über 30.000 verschiedenen Produkten ein genussvolles Einkaufserlebnis. Wichtige aktuelle strategische Schwerpunkte wie Plant-Based, Regionalität, Nachhaltigkeit und Digitalisierung werden aktiv vorangetrieben. Um dies erfolgreich umzusetzen, sind mehr als 30.000 Mitarbeiter:innen und ca. 1.800 Lehrlinge in den Märkten, im Vertriebsaußendienst sowie in der Zentrale beschäftigt. Die Billa Mitarbeiter:innen machen das Unternehmen zu einem der erfolgreichsten im Land. So wird ein Umfeld geschaffen, das allen Mitarbeiter:innen optimale Arbeitsbedingungen, Chancengerechtigkeit und Gestaltungsfreiraum bietet. Besonders am Herzen liegt Billa die Vereinbarkeit von Beruf und Familie sowie Vielfalt – nicht nur auf Karrierewegen, sondern vor allem in den Teams.',
       href: 'https://www.billa.at/',
       logo: 'assets/logos/Billa_logo.svg.png',
     },
