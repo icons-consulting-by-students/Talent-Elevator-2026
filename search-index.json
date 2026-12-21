@@ -1,10 +1,10 @@
 [
   {
-    "title": "Talent Elevator 2026",
+    "title": "Talent Elevator 2027",
     "url": "index.html",
     "category": "Startseite",
-    "description": "Karriereevent fuer ausgezeichnete Studierende mit Event 2026, Working Sessions und Partnern.",
-    "keywords": ["startseite", "event 2026", "working sessions", "partner", "studierende", "unternehmen"]
+    "description": "Karriereevent fuer ausgezeichnete Studierende mit Event 2027, Rueckblick 2026, Working Sessions und Partnern.",
+    "keywords": ["startseite", "event 2027", "21. mai 2027", "working sessions", "partner", "studierende", "unternehmen"]
   },
   {
     "title": "Was ist der Talent Elevator?",
@@ -18,7 +18,7 @@
     "url": "index.html#vergangene-events",
     "category": "Events",
     "description": "Uebersicht und Einstieg zu den Events der letzten Jahre.",
-    "keywords": ["2023", "2024", "2025", "vergangene events", "rueckblick"]
+    "keywords": ["2023", "2024", "2025", "2026", "vergangene events", "rueckblick"]
   },
   {
     "title": "Haeufige Fragen",
@@ -89,6 +89,13 @@
     "category": "Unternehmen",
     "description": "Direkter Einstieg in das Kontaktformular fuer Unternehmen.",
     "keywords": ["kontaktformular", "unternehmen", "anfrage", "formular"]
+  },
+  {
+    "title": "Talent Elevator 2026",
+    "url": "talent-elevator-2026.html",
+    "category": "Events",
+    "description": "Rueckblick auf das Event 2026 mit Panel, Working Sessions und Fotos.",
+    "keywords": ["2026", "rueckblick", "panel", "speedinvest", "gate space", "inno-x", "nagene", "so vienna", "fotos", "working sessions"]
   },
   {
     "title": "Talent Elevator 2025",

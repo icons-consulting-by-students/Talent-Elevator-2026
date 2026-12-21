@@ -477,6 +477,23 @@
         cursor: pointer;
       }
 
+      #bewerbung-pre .bewerbung-countdown[hidden],
+      #bewerbung-wrapper [data-bewerbung-pre-copy][hidden],
+      #bewerbung-wrapper [data-bewerbung-tba-copy][hidden],
+      .application-workshop-section[hidden],
+      [data-bewerbung-title] > h2[hidden] {
+        display: none;
+      }
+
+      #bewerbung-pre.is-tba .bewerbung-pre-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #bewerbung-pre.is-tba .bewerbung-pre-copy {
+        max-width: 760px;
+        padding-right: 0;
+      }
+
       .bewerbung-remind-overlay[hidden] {
         display: none;
       }
@@ -678,7 +695,7 @@
               <section class="nav-group">
                 <p class="nav-eyebrow">FÜR STUDIERENDE</p>
                 <div class="nav-group-links">
-                  <a href="talent-elevator-2025.html">Vergangene Events</a>
+                  <a href="index.html#vergangene-events">Vergangene Events</a>
                   <a href="anmeldung.html">Anmeldung</a>
                   <a href="ueber-uns.html">Über uns</a>
                 </div>
@@ -744,9 +761,14 @@
       <section class="section">
         <div class="container">
           <div class="apply-process-head reveal" data-bewerbung-title>
-            <p class="eyebrow">Bewerbung 2026</p>
-            <h2>Workshops und Anforderungsprofile</h2>
-            <section class="application-workshop-section" aria-label="Unternehmensworkshops 2026">
+            <p class="eyebrow">Bewerbung 2027</p>
+            <!--
+              Workshops und Anforderungsprofile 2026 (BCG, EFS, Sonepar, Wiener Stadtwerke, Post, waterdrop).
+              Ausgeblendet, bis die Partner 2027 feststehen: dann Karten tauschen und beide hidden entfernen.
+              Die Workshops 2026 stehen dauerhaft auf talent-elevator-2026.html.
+            -->
+            <h2 hidden>Workshops und Anforderungsprofile</h2>
+            <section class="application-workshop-section" aria-label="Unternehmensworkshops" hidden>
               <div class="application-workshop-grid">
                 <article
                   class="application-workshop-card"
@@ -965,16 +987,21 @@
             <section id="bewerbung-pre" class="bewerbung-state bewerbung-pre bewerbung-hidden">
               <div class="bewerbung-pre-grid">
                 <div class="bewerbung-pre-copy">
-                  <h3>Der Countdown läuft</h3>
-                  <p>
+                  <h3 data-bewerbung-pre-title>Der Countdown läuft</h3>
+                  <p data-bewerbung-pre-copy>
                     Die Bewerbungsphase für den diesjährigen Talent Elevator startet bald &amp; wir freuen uns auf deine Bewerbung!<br /><br />
                     Und damit du nichts verpasst, lass dich ein paar Tage vor Bewerbungsschluss erinnern.
+                  </p>
+                  <p data-bewerbung-tba-copy hidden>
+                    Der nächste Talent Elevator findet am 21. Mai 2027 statt. Die Bewerbungsphase startet im Frühjahr 2027,
+                    die genauen Termine und Unternehmen geben wir hier bekannt.<br /><br />
+                    Damit du nichts verpasst, trag dich für eine Erinnerung ein.
                   </p>
                   <button class="btn btn-primary bewerbung-remind-trigger" type="button" data-remind-open>
                     Remind Me
                   </button>
                 </div>
-                <div class="bewerbung-countdown">
+                <div class="bewerbung-countdown" data-bewerbung-countdown>
                   <div class="bewerbung-countdown-values">
                     <div class="bewerbung-countdown-unit">
                       <p class="bewerbung-countdown-number" data-bewerbung-count-days>24</p>
@@ -1013,7 +1040,7 @@
                 <h3>Vielen Dank für deine Bewerbung!</h3>
                 <p>
                   Innerhalb von 1-2 Wochen nach Bewerbungsschluss melden wir uns mit einer Rückmeldung bei dir.
-                  Halte dir gerne schon einmal den 22. Mai 2026 frei.<br /><br />
+                  Halte dir gerne schon einmal den 21. Mai 2027 frei.<br /><br />
                   Solltest du keine Bestätigungsmail erhalten haben oder sonstige Fragen haben, kontaktiere uns einfach unter
                   <a href="mailto:talent.elevator@icons.at"><strong>talent.elevator@icons.at</strong></a> oder direkt unser
                   <a href="./ueber-uns.html"><strong>Team</strong></a>.
@@ -1024,7 +1051,7 @@
             <section id="bewerbung-closed" class="bewerbung-state bewerbung-post bewerbung-hidden">
               <div class="bewerbung-card">
                 <div class="bewerbung-card-content">
-                  <p class="bewerbung-card-title">Vielen Dank für deine Bewerbung und dein Interesse am Talent Elevator 2026!</p>
+                  <p class="bewerbung-card-title">Vielen Dank für deine Bewerbung und dein Interesse am Talent Elevator 2027!</p>
                   <p class="bewerbung-card-subtitle">Wir melden uns in Kürze mit einer Rückmeldung zu deiner Teilnahme</p>
                 </div>
               </div>
@@ -1042,7 +1069,7 @@
           aria-labelledby="bewerbung-remind-title"
         >
           <button class="bewerbung-remind-close" type="button" aria-label="Overlay schließen" data-remind-close>×</button>
-          <p class="eyebrow">Bewerbung 2026</p>
+          <p class="eyebrow">Bewerbung 2027</p>
           <h3 id="bewerbung-remind-title">Remind Me</h3>
           <p>Trag dich kurz ein und wir erinnern dich rechtzeitig vor dem Bewerbungsschluss.</p>
           <div class="bewerbung-remind-form" data-remind-form-wrap>
@@ -1123,6 +1150,10 @@
         const countdownHours = wrapper.querySelector("[data-bewerbung-count-hours]");
         const countdownMinutes = wrapper.querySelector("[data-bewerbung-count-minutes]");
         const countdownSeconds = wrapper.querySelector("[data-bewerbung-count-seconds]");
+        const countdownBlock = wrapper.querySelector("[data-bewerbung-countdown]");
+        const preTitle = wrapper.querySelector("[data-bewerbung-pre-title]");
+        const preCopy = wrapper.querySelector("[data-bewerbung-pre-copy]");
+        const tbaCopy = wrapper.querySelector("[data-bewerbung-tba-copy]");
         const form = wrapper.querySelector("[data-bewerbung-form]");
         const submitButton = wrapper.querySelector("[data-bewerbung-submit]");
         const submitMessage = wrapper.querySelector("[data-bewerbung-submit-message]");
@@ -1194,8 +1225,22 @@
           const state = getState(now.getTime());
           const isActive = state === "active";
 
+          const isTba = state === "tba";
           if (preSection) {
-            preSection.classList.toggle("bewerbung-hidden", state !== "before");
+            preSection.classList.toggle("bewerbung-hidden", state !== "before" && !isTba);
+            preSection.classList.toggle("is-tba", isTba);
+          }
+          if (countdownBlock) {
+            countdownBlock.hidden = isTba;
+          }
+          if (preCopy) {
+            preCopy.hidden = isTba;
+          }
+          if (tbaCopy) {
+            tbaCopy.hidden = !isTba;
+          }
+          if (preTitle) {
+            preTitle.textContent = isTba ? "Bewerbung 2027 folgt" : "Der Countdown läuft";
           }
           if (openSection) {
             openSection.classList.toggle("bewerbung-hidden", state !== "active");
@@ -1210,7 +1255,9 @@
             titleSection.classList.remove("bewerbung-hidden");
           }
           if (titleText) {
-            if (state === "before") {
+            if (isTba) {
+              titleText.textContent = "Bewerbung 2027";
+            } else if (state === "before") {
               titleText.textContent = "Beginn der Bewerbung";
             } else if (state === "after") {
               titleText.textContent = "Ende der Bewerbung";
